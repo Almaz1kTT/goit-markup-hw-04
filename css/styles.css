@@ -1,4 +1,6 @@
-/*цвета*/
+/* =================================== */
+/* Палітра кольорів — змінні для легкої зміни дизайну в одному місці */
+/* =================================== */
 :root {
   --iris: #4d5ae5;
   --ocean: #404bbf;
@@ -14,7 +16,9 @@
   --dairy: #fcfcfc;
 }
 
-/*MAIN*/
+/* =================================== */
+/* Загальні (глобальні) стилі */
+/* =================================== */
 *,
 *::before,
 *::after {
@@ -61,12 +65,22 @@ img {
 .section {
   padding: 120px 0;
 }
-/*Header*/
+/* =================================== */
+/* Шапка сайту (header) */
+/* =================================== */
 .header {
   border-bottom: 1px solid #e7e9fc;
   box-shadow: 0 1px 6px 0 rgba(46, 47, 66, 0.08),
     0 1px 1px 0 rgba(46, 47, 66, 0.16), 0 2px 1px 0 rgba(46, 47, 66, 0.08);
 }
+
+.main-header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+/*частина logo */
 .logo {
   font-family: "Raleway", sans-serif;
   font-weight: 700;
@@ -83,19 +97,7 @@ img {
 .logo-style {
   color: var(--iris);
 }
-
-.address-header {
-  display: flex;
-  gap: 40px;
-}
-
-.main-header {
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
+/* навігаційна частина */
 .menu-nav {
   display: flex;
   gap: 40px;
@@ -143,6 +145,11 @@ img {
 .nav-link.current {
   color: var(--ocean);
 }
+/* частина адресів */
+.address-header {
+  display: flex;
+  gap: 40px;
+}
 
 .address {
   font-style: normal;
@@ -165,13 +172,19 @@ img {
   color: var(--ocean);
 }
 
-/* MAIN*/
+/* =================================== */
+/* Герой-секція (головний банер) + перша секція */
+/* =================================== */
+
 .section-main {
   background-color: var(--navy-blue);
   padding: 188px 0;
   text-align: center;
   background-image: linear-gradient(var(--grey), var(--grey)),
     url("../images/people-office.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -209,18 +222,9 @@ img {
   background-color: var(--ocean);
   box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.15);
 }
-/*Our Features*/
-
-.features-cards {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid var(--light-slate);
-  border-radius: 4px;
-  width: 264px;
-  height: 112px;
-  background: var(--cloud);
-}
+/* =================================== */
+/* друга секція "наші переваги" */
+/* =================================== */
 
 .visually-hidden {
   position: absolute;
@@ -247,7 +251,7 @@ img {
 .container-main > li {
   max-width: 264px;
 }
-
+/* стилі для тексту */
 .title-features {
   font-weight: 500;
   font-size: 20px;
@@ -266,22 +270,27 @@ img {
   color: var(--slate);
 }
 
-/*Our Team*/
+/* стилі для карток */
+.features-cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--light-slate);
+  border-radius: 4px;
+  width: 264px;
+  height: 112px;
+  background: var(--cloud);
+}
+
+/* =================================== */
+/* третя секція "Наша команда" */
+/* =================================== */
+
 .section-team {
   background-color: var(--cloud);
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.title-team,
-.title-portfolio {
-  margin-bottom: 72px;
-}
-
-.team-card-text {
-  padding: 32px 16px;
-  text-align: center;
 }
 
 .team-container {
@@ -291,34 +300,8 @@ img {
   margin: 0 auto;
   padding: 0;
 }
-/* ---------link------ */
-.container-cards-team {
-  display: flex;
-  gap: 24px;
-  justify-content: center;
-  margin: 8px;
-}
-.team-icons-link {
-  fill: var(--cloud);
-}
 
-.link-net {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--iris);
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.link-net:hover,
-.link-net:focus {
-  background-color: var(--ocean);
-}
-
-/* ------------------------ */
+/*стилі тексту */
 .title-team {
   font-weight: 700;
   font-size: 36px;
@@ -347,6 +330,16 @@ img {
   color: var(--slate);
 }
 
+.title-team,
+.title-portfolio {
+  margin-bottom: 72px;
+}
+
+.team-card-text {
+  padding: 32px 16px;
+  text-align: center;
+}
+/*стилі для картинок в команді */
 .image-team {
   background-color: var(--white);
   width: 264px;
@@ -355,7 +348,36 @@ img {
   border-radius: 0 0 4px 4px;
 }
 
-/* Our Portfolio */
+/* стилі для силок на соц сеті */
+.container-cards-team {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin: 8px;
+}
+.team-icons-link {
+  fill: var(--cloud);
+}
+
+.link-net {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--iris);
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-net:hover,
+.link-net:focus {
+  background-color: var(--ocean);
+}
+
+/* =================================== */
+/* Секція "Портфоліо" */
+/* =================================== */
 
 .container-cards-portfolio {
   display: flex;
@@ -364,20 +386,7 @@ img {
   width: 100%;
 }
 
-.cards-style {
-  width: 360px;
-  flex: 0 0 360px;
-  background-color: var(--white);
-  transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.portfolio-card-text {
-  border-bottom: 1px solid var(--cornflower);
-  border-left: 1px solid var(--cornflower);
-  border-right: 1px solid var(--cornflower);
-  padding: 32px 16px;
-}
-
+/* стилі тексту */
 .title-portfolio {
   font-weight: 700;
   font-size: 36px;
@@ -404,9 +413,24 @@ img {
   color: var(--slate);
 }
 
+/* стилі картинок в портфоліо */
 .image-container {
   position: relative;
   overflow: hidden;
+}
+/* стилі карток */
+.cards-style {
+  width: 360px;
+  flex: 0 0 360px;
+  background-color: var(--white);
+  transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-card-text {
+  border-bottom: 1px solid var(--cornflower);
+  border-left: 1px solid var(--cornflower);
+  border-right: 1px solid var(--cornflower);
+  padding: 32px 16px;
 }
 
 .text-icons-portfolio {
@@ -429,16 +453,20 @@ img {
 }
 
 .cards-style:hover {
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 1px 0 rgba(46, 47, 66, 0.08),
+    0 1px 1px 0 rgba(46, 47, 66, 0.16), 0 1px 6px 0 rgba(46, 47, 66, 0.08);
 }
 
-/* footer */
+/* =================================== */
+/* Підвал (footer) */
+/* =================================== */
 .footer {
   background-color: var(--navy-blue);
   padding: 100px 0;
   display: flex;
 }
 
+/* стилів тексту */
 .footer-logo {
   font-family: "Raleway", sans-serif;
   font-weight: 700;
@@ -459,8 +487,8 @@ img {
   letter-spacing: 0.02em;
   color: var(--cloud);
 }
-/* ---------------------- */
 
+/* стилі силки на соц мережі */
 .footer-link {
   display: flex;
   flex-direction: column;
@@ -477,10 +505,10 @@ img {
 
 .footer-container {
   display: flex;
-  align-items: baseline; /* вирівнювання по базовій лінії — головне для ментора */
+  align-items: baseline;
   gap: 120px;
 }
-/* ------------------------------- */
+
 .container-cards-footer {
   display: flex;
   align-items: flex-start;
